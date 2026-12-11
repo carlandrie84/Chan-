@@ -1,0 +1,740 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b16">
+<title>Chandra | A Quiet Place</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #071b16;
+    --green: #102d23;
+    --gold: #d5b77b;
+    --ivory: #f4f0df;
+    --muted: #a6b4a6;
+    --glass: rgba(255,255,255,.055);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+button { font: inherit; }
+
+#ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .13;
+}
+
+.glow.one {
+    background: #bb9b51;
+    top: -200px;
+    left: -150px;
+}
+
+.glow.two {
+    background: #236c4b;
+    bottom: -180px;
+    right: -120px;
+}
+
+.firefly {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #f0d99b;
+    box-shadow: 0 0 12px 3px #d8bd71;
+    animation: drift linear infinite;
+    opacity: 0;
+}
+
+@keyframes drift {
+    0% { transform: translate(0,0); opacity: 0; }
+    20% { opacity: .8; }
+    80% { opacity: .7; }
+    100% { transform: translate(40px,-130px); opacity: 0; }
+}
+
+section {
+    position: relative;
+    z-index: 1;
+}
+
+.hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 20px;
+    background:
+        linear-gradient(180deg, rgba(4,20,15,.45), #071b16 100%),
+        radial-gradient(ellipse at center, #234332 0%, #10271d 48%, #071b16 100%);
+}
+
+.hero-inner {
+    max-width: 850px;
+    animation: appear 1.5s ease;
+}
+
+.top-label {
+    color: var(--gold);
+    letter-spacing: 6px;
+    font-size: 10px;
+    text-transform: uppercase;
+    margin-bottom: 35px;
+}
+
+.hero-symbol {
+    font-size: 60px;
+    margin-bottom: 25px;
+    display: block;
+    animation: breathe 4s ease-in-out infinite;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 13vw, 120px);
+    line-height: .9;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-text {
+    color: #b6c0b3;
+    line-height: 2;
+    max-width: 440px;
+    margin: 30px auto;
+    font-size: 14px;
+}
+
+.gold-btn {
+    padding: 15px 32px;
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    color: var(--gold);
+    background: transparent;
+    letter-spacing: 2px;
+    font-size: 10px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.gold-btn:hover {
+    background: var(--gold);
+    color: #14231b;
+    transform: translateY(-3px);
+}
+
+.scroll {
+    margin-top: 75px;
+    color: #829184;
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.section {
+    padding: 110px 22px;
+}
+
+.inner {
+    max-width: 900px;
+    margin: auto;
+}
+
+.center { text-align: center; }
+
+.tag {
+    color: var(--gold);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-size: 9px;
+    margin-bottom: 25px;
+}
+
+.heading {
+    font-size: clamp(45px, 9vw, 75px);
+    line-height: 1.05;
+}
+
+.subheading {
+    color: #9ba99b;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 20px;
+}
+
+.letter-section {
+    background: linear-gradient(180deg, #071b16, #0c241b);
+}
+
+.letter {
+    margin: 50px auto 0;
+    padding: 55px 45px;
+    max-width: 750px;
+    background: var(--glass);
+    border: 1px solid #c4ae7130;
+    border-radius: 4px;
+    text-align: left;
+    line-height: 2.2;
+    font-size: 14px;
+    color: #c5cec1;
+    box-shadow: 0 20px 70px #00000020;
+}
+
+.letter p + p { margin-top: 22px; }
+
+.signature {
+    margin-top: 35px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.quote-section {
+    background: #10291f;
+    background-image: radial-gradient(ellipse at center, #1d3c2c, #10251c 70%);
+}
+
+.quote-card {
+    margin: 50px auto 0;
+    padding: 55px 25px;
+    max-width: 750px;
+    border-top: 1px solid #c9a96b60;
+    border-bottom: 1px solid #c9a96b60;
+}
+
+.quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 6vw, 49px);
+    line-height: 1.4;
+    color: #eee8d5;
+    min-height: 140px;
+    transition: opacity .4s;
+}
+
+.quote-mark {
+    color: var(--gold);
+    font-size: 65px;
+}
+
+.outline-btn {
+    margin-top: 25px;
+    background: transparent;
+    border: 1px solid #c5ae7a;
+    color: var(--gold);
+    padding: 13px 25px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.outline-btn:hover {
+    background: var(--gold);
+    color: #10251c;
+}
+
+.garden-section {
+    background: #081d16;
+}
+
+.garden-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin-top: 55px;
+}
+
+.garden-card {
+    padding: 35px 12px;
+    background: linear-gradient(145deg,#183628,#10271d);
+    border: 1px solid #c7aa6530;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.garden-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    background: #1d3c2b;
+}
+
+.garden-card span {
+    font-size: 35px;
+    display: block;
+    margin-bottom: 18px;
+}
+
+.garden-card p {
+    color: #c7cbb9;
+    font-size: 12px;
+}
+
+.garden-message {
+    display: none;
+    margin: 30px auto 0;
+    padding: 25px;
+    max-width: 600px;
+    border: 1px solid #c9ae7045;
+    background: #c9ae7010;
+    color: #e0d8c2;
+    line-height: 2;
+    animation: appear .5s ease;
+}
+
+.music-section {
+    background: linear-gradient(145deg,#142d22,#081a14);
+}
+
+.music-card {
+    max-width: 470px;
+    margin: 50px auto 0;
+    padding: 40px 30px;
+    background: #ffffff09;
+    border: 1px solid #c9ad6a35;
+    border-radius: 5px;
+}
+
+.disc {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 42px;
+    background: repeating-radial-gradient(circle,#1e3b2b 0 9px,#284a34 10px 12px);
+    border: 3px solid #b99a5e;
+    box-shadow: 0 0 35px #d5b77b20;
+}
+
+.disc.playing {
+    animation: rotate 10s linear infinite;
+}
+
+.music-title {
+    font-size: 32px;
+    margin-top: 30px;
+    color: var(--ivory);
+}
+
+.music-desc {
+    color: #9eae9e;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.play-btn {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #11231a;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    margin-top: 30px;
+}
+
+.progress {
+    width: 100%;
+    accent-color: var(--gold);
+    margin-top: 28px;
+}
+
+.time {
+    display: flex;
+    justify-content: space-between;
+    color: #9cac9c;
+    font-size: 10px;
+}
+
+.closing {
+    padding: 120px 20px;
+    background: radial-gradient(ellipse at center,#1a3827,#071b16 70%);
+}
+
+.closing h2 {
+    font-size: clamp(55px, 11vw, 90px);
+    color: var(--gold);
+    line-height: 1;
+}
+
+.closing-text {
+    max-width: 520px;
+    margin: 30px auto;
+    color: #b0bdae;
+    line-height: 2.1;
+    font-size: 14px;
+}
+
+.footer {
+    padding: 30px 15px;
+    text-align: center;
+    color: #809080;
+    background: #061610;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes breathe {
+    50% { transform: translateY(-12px) scale(1.08); }
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+@media(max-width:600px) {
+    .section { padding: 80px 18px; }
+    .letter { padding: 30px 22px; }
+    .garden-grid { gap: 8px; }
+    .garden-card { padding: 25px 5px; }
+    .garden-card p { font-size: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="ambient">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-inner">
+        <p class="top-label">A quiet place in a noisy world</p>
+        <span class="hero-symbol">✦</span>
+        <h1>A little <span>sanctuary.</span></h1>
+        <p class="hero-text">
+            For Chandra. A peaceful corner of the world
+            filled with gentle reminders, warm thoughts
+            and a little sunshine.
+        </p>
+        <button class="gold-btn"
+        onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">
+            Enter your sanctuary
+        </button>
+        <p class="scroll">BREATHE · RELAX · ENJOY</p>
+    </div>
+</section>
+
+<!-- LETTER -->
+<section class="section letter-section" id="letter">
+    <div class="inner center">
+        <p class="tag">A message from a friend</p>
+        <h2 class="heading">Dear Chandra.</h2>
+
+        <div class="letter">
+            <p>
+                Sometimes the world moves so quickly that
+                we forget to stop and appreciate the little things.
+                The quiet mornings, the unexpected laughter,
+                the people who make ordinary moments memorable.
+            </p>
+
+            <p>
+                I just wanted to create this little space
+                to remind you that you are appreciated.
+                Not for what you do, not for what you achieve,
+                but simply for being yourself.
+            </p>
+
+            <p>
+                You don't need to have every answer.
+                You don't need to make every day perfect.
+                You are allowed to take breaks, enjoy silence,
+                change direction and find your own rhythm.
+            </p>
+
+            <p>
+                I hope life gives you countless reasons
+                to smile. I hope you discover beautiful
+                opportunities, meet wonderful people and
+                create memories that stay with you forever.
+            </p>
+
+            <p>
+                And above everything, remember to be kind
+                to yourself. You deserve that kindness too.
+            </p>
+
+            <div class="signature">With genuine friendship. ✦</div>
+        </div>
+    </div>
+</section>
+
+<!-- QUOTES -->
+<section class="section quote-section">
+    <div class="inner center">
+        <p class="tag">Little reminders</p>
+        <h2 class="heading">Words for the soul.</h2>
+
+        <div class="quote-card">
+            <div class="quote-mark">“</div>
+            <p class="quote" id="quote">
+                Even the forest rests between seasons.
+                Give yourself permission to rest, too.
+            </p>
+            <button class="outline-btn" onclick="newQuote()">
+                Another little reminder ↗
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- GARDEN -->
+<section class="section garden-section">
+    <div class="inner center">
+        <p class="tag">A little collection of good things</p>
+        <h2 class="heading">Choose your moment.</h2>
+        <p class="subheading">Every little corner holds a reminder.</p>
+
+        <div class="garden-grid">
+            <div class="garden-card" onclick="showMessage(0)">
+                <span>🌿</span><p>Peace</p>
+            </div>
+            <div class="garden-card" onclick="showMessage(1)">
+                <span>☀️</span><p>Happiness</p>
+            </div>
+            <div class="garden-card" onclick="showMessage(2)">
+                <span>🌙</span><p>Rest</p>
+            </div>
+            <div class="garden-card" onclick="showMessage(3)">
+                <span>🦋</span><p>Growth</p>
+            </div>
+            <div class="garden-card" onclick="showMessage(4)">
+                <span>🌻</span><p>Hope</p>
+            </div>
+            <div class="garden-card" onclick="showMessage(5)">
+                <span>✨</span><p>Magic</p>
+            </div>
+        </div>
+
+        <div class="garden-message" id="gardenMessage"></div>
+    </div>
+</section>
+
+<!-- MUSIC -->
+<section class="section music-section">
+    <div class="inner center">
+        <p class="tag">Soundtrack for a quiet moment</p>
+        <h2 class="heading">Just breathe.</h2>
+        <p class="subheading">Let the music take you somewhere peaceful.</p>
+
+        <div class="music-card">
+            <div class="disc" id="disc">✦</div>
+            <h3 class="music-title">A moment of peace</h3>
+            <p class="music-desc">A little music, a little calm.</p>
+
+            <audio id="audio" preload="metadata">
+                <source src="chan.mp3" type="audio/mpeg">
+            </audio>
+
+            <button class="play-btn" id="playBtn" onclick="toggleAudio()">▶</button>
+
+            <input class="progress" id="progress"
+            type="range" min="0" max="100" value="0">
+
+            <div class="time">
+                <span id="current">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FINAL MESSAGE -->
+<section class="closing center">
+    <p class="tag">A little something to remember</p>
+    <h2>Keep growing.<br>Keep glowing.</h2>
+
+    <p class="closing-text">
+        May your mornings bring hope,
+        your afternoons bring laughter,
+        your evenings bring peace
+        and your tomorrows bring beautiful surprises.
+
+        <br><br>
+
+        You are allowed to be a work in progress.
+        You are allowed to take your time.
+        And you deserve good things along the way.
+
+        <br><br>
+
+        The world is a little more beautiful
+        with your kindness in it, Chandra.
+    </p>
+
+    <button class="gold-btn"
+    onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        Return to the beginning ↑
+    </button>
+</section>
+
+<footer class="footer">
+    CREATED WITH KINDNESS · FOR CHANDRA
+</footer>
+
+<script>
+
+// Fireflies
+const ambient = document.getElementById('ambient');
+
+for(let i=0;i<35;i++){
+    const f=document.createElement('div');
+    f.className='firefly';
+    f.style.left=Math.random()*100+'%';
+    f.style.top=Math.random()*100+'%';
+    f.style.animationDuration=(8+Math.random()*15)+'s';
+    f.style.animationDelay=Math.random()*15+'s';
+    ambient.appendChild(f);
+}
+
+// Quotes
+const quotes=[
+    "Even the forest rests between seasons. Give yourself permission to rest, too. 🌿",
+    "You are not behind. Your journey has its own beautiful timing. ✨",
+    "A quiet mind is a beautiful place to live. 🌙",
+    "Some of the most beautiful things grow slowly. 🌻",
+    "You deserve the same kindness you so freely give others. 🤍",
+    "Every sunrise is another opportunity to begin again. ☀️",
+    "There is beauty in simply being yourself. 🦋",
+    "Let today be gentle with you."
+];
+
+let quoteIndex=0;
+
+function newQuote(){
+    quoteIndex=(quoteIndex+1)%quotes.length;
+    const q=document.getElementById('quote');
+    q.style.opacity=0;
+    setTimeout(()=>{
+        q.textContent=quotes[quoteIndex];
+        q.style.opacity=1;
+    },350);
+}
+
+// Garden
+const gardenMessages=[
+    "Protect your peace. Not everything deserves your energy. 🌿",
+    "Find happiness in the little things. They often become the biggest memories. ☀️",
+    "Rest is not wasted time. Give yourself room to breathe. 🌙",
+    "You are growing, even when you cannot see the progress. 🦋",
+    "Beautiful things are still ahead. Keep a little hope alive. 🌻",
+    "Sometimes magic is simply an ordinary day that feels wonderful. ✨"
+];
+
+function showMessage(i){
+    const box=document.getElementById('gardenMessage');
+    box.textContent=gardenMessages[i];
+    box.style.display='block';
+    box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// Music player
+const audio=document.getElementById('audio');
+const playBtn=document.getElementById('playBtn');
+const disc=document.getElementById('disc');
+const progress=document.getElementById('progress');
+
+function toggleAudio(){
+    if(audio.paused){
+        audio.play().catch(()=>{
+            alert("Please upload chan.mp3 to the repository alongside index.html.");
+        });
+    }else{
+        audio.pause();
+    }
+}
+
+audio.addEventListener('play',()=>{
+    playBtn.textContent='Ⅱ';
+    disc.classList.add('playing');
+});
+
+audio.addEventListener('pause',()=>{
+    playBtn.textContent='▶';
+    disc.classList.remove('playing');
+});
+
+audio.addEventListener('timeupdate',()=>{
+    if(audio.duration){
+        progress.value=audio.currentTime/audio.duration*100;
+        document.getElementById('current').textContent=formatTime(audio.currentTime);
+    }
+});
+
+audio.addEventListener('loadedmetadata',()=>{
+    document.getElementById('duration').textContent=formatTime(audio.duration);
+});
+
+audio.addEventListener('ended',()=>{
+    playBtn.textContent='▶';
+    disc.classList.remove('playing');
+});
+
+progress.addEventListener('input',()=>{
+    if(audio.duration){
+        audio.currentTime=progress.value/100*audio.duration;
+    }
+});
+
+function formatTime(t){
+    if(!Number.isFinite(t))return '0:00';
+    const m=Math.floor(t/60);
+    const s=Math.floor(t%60);
+    return m+':'+String(s).padStart(2,'0');
+}
+
+</script>
+</body>
+</html>
